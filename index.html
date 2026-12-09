@@ -1,164 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanished Studios — Independent Game Studio</title>
-  <meta name="description" content="Vanished Studios is an independent game studio crafting atmospheric worlds and memorable interactive experiences." />
-  <meta property="og:title" content="Vanished Studios" />
-  <meta property="og:description" content="Independent game studio crafting atmospheric worlds." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vanished.studio" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanished Studios</title>
+<meta name="description" content="Vanished Studios is an independent game studio making weird, atmospheric games when they're ready.">
+<meta name="theme-color" content="#14181c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vanished.studio">
+<meta property="og:title" content="Vanished Studios">
+<meta property="og:description" content="Small indie game studio. Currently working on Ninth Life.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314181c'/%3E%3Cg fill='%23d9683a' transform='translate(4 4)'%3E%3Cellipse cx='12' cy='16' rx='6' ry='5'/%3E%3Cellipse cx='5' cy='10' rx='2.4' ry='3.2' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.4' ry='3.4'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.4' ry='3.4'/%3E%3Cellipse cx='19' cy='10' rx='2.4' ry='3.2' transform='rotate(20 19 10)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101315;--base:#14181c;--plum:#1b2127;--wine:#222b32;--dusk:#1d3a3e;--cream:#e6dcc4;--salmon:#d9683a;--rose:#8aa0a8;--mauve:#2c3a42;
+--display:"Londrina Solid","Arial Rounded MT Bold",Impact,sans-serif;--body:"Patrick Hand","Segoe Print","Bradley Hand",cursive}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--base)}
+body{font:400 1.35rem/1.5 var(--body);color:var(--cream);background:var(--base);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--salmon);outline-offset:4px}
+h1,h2,h3,.title,.sub{font-family:var(--display);font-weight:900;line-height:.95;letter-spacing:.01em}
+.out{-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;filter:url(#chalk)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,3rem)}
+nav .mark{font:900 1.7rem var(--display);text-decoration:none;-webkit-text-stroke:.12em var(--ink);paint-order:stroke fill}
+nav ul{display:flex;gap:clamp(1rem,3vw,2rem);list-style:none;padding:0}
+nav ul a{text-decoration:none;text-shadow:0 2px 0 var(--ink),0 0 8px var(--ink);border-bottom:3px solid transparent;transition:border-color .2s}
+nav ul a:hover{border-color:var(--salmon)}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 72%,#5c3a2a 0%,#25282b 50%,#14181c 85%);display:flex;flex-direction:column;align-items:center;padding-top:clamp(5rem,13vh,8rem)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.title{position:relative;z-index:2;text-align:center;font-size:clamp(4.4rem,19vw,13rem);color:var(--cream);text-shadow:0 .07em 0 var(--mauve);cursor:default;user-select:none}
+.l{display:inline-block;transform:translateY(var(--y)) rotate(var(--r));transition:opacity .7s,filter .7s,transform .7s}
+.l.gone{opacity:0;filter:blur(12px);transform:translateY(calc(var(--y) - .18em)) rotate(var(--r)) scale(.9)}
+.sub{position:relative;z-index:2;display:flex;align-items:center;gap:.4em;font-size:clamp(2.2rem,7vw,4.6rem);color:var(--salmon);transform:rotate(-3deg);margin-top:-.1em;text-shadow:0 .07em 0 var(--mauve)}
+.wh{width:clamp(46px,9vw,110px);height:auto;filter:drop-shadow(0 2px 0 var(--ink))}.wh.r{transform:scaleX(-1)}
+.claw{position:absolute;z-index:1;width:clamp(40px,6vw,70px);opacity:.35}.claw.a{top:0;right:0}.claw.b{bottom:0;left:0;transform:rotate(180deg)}
+.sh{transform-box:fill-box;transform-origin:center;animation:rise 7s linear infinite;animation-delay:var(--d)}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:.95}100%{transform:translate(var(--x),-300px) rotate(220deg);opacity:0}}
+.tw{animation:tw 4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.15}}
+.bl{transform-box:fill-box;transform-origin:center;animation:bl 8s infinite}
+@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+
+.tail{transform-box:fill-box;transform-origin:4% 92%;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+.cbody{transform-box:fill-box;transform-origin:50% 100%;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.01,1.016)}}
+.head{transform-box:fill-box;transform-origin:50% 92%;animation:look 11s ease-in-out infinite}
+@keyframes look{0%,16%{transform:rotate(0)}26%,44%{transform:rotate(-5deg)}56%,72%{transform:rotate(3.5deg)}84%,100%{transform:rotate(0)}}
+.ear{transform-box:fill-box;transform-origin:50% 92%;animation:fl 6.5s infinite}
+@keyframes fl{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-16deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-9deg)}}
+.cld{animation:drift var(--s) linear infinite;animation-delay:var(--d)}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(1700px)}}
+.band{background:var(--salmon);color:var(--ink);border-block:4px solid var(--ink);transform:rotate(-1.4deg);margin:-1.3rem -2rem 0;position:relative;z-index:3;overflow:hidden;white-space:nowrap;padding:.5rem 0}
+.band div{display:inline-block;font:900 1.9rem/1.2 var(--display);letter-spacing:.03em;animation:mq 40s linear infinite}
+.paw{width:1.1em;height:1.1em;margin:0 1.4rem;vertical-align:-.12em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:clamp(4.5rem,10vw,8rem) clamp(1.2rem,6vw,5rem);background:var(--bg)}
+.edge{position:absolute;left:0;top:-39px;width:100%;height:40px;display:block;color:var(--bg)}
+.wrap{max-width:62rem;margin:0 auto}
+h2{font-size:clamp(3.4rem,10vw,6.5rem);margin-bottom:2rem;color:var(--cream);-webkit-text-stroke:.12em var(--ink);paint-order:stroke fill;text-shadow:0 .06em 0 var(--mauve);filter:url(#chalk)}
+.games{--bg:var(--base);padding-top:clamp(5rem,9vw,7rem)}
+.card{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1.1fr;transform:rotate(-.7deg)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--plum);border:5px solid var(--cream);border-radius:26px 18px 30px 20px;box-shadow:9px 9px 0 var(--ink);filter:url(#rough2)}
+.art{position:relative;margin:1.2rem;min-height:18rem;display:grid;place-items:center;border:3px dashed #4f6068;border-radius:16px;background:radial-gradient(circle at 50% 42%,#28343d 0%,#181f25 75%);overflow:hidden;color:var(--rose)}
+.art svg{width:100%;height:100%;max-height:18rem;display:block}
+.art-cap{position:absolute;bottom:.8rem;font-size:1.05rem;letter-spacing:.06em;color:var(--rose);opacity:.8}
+.cb{padding:clamp(1.4rem,3vw,2.4rem);padding-left:.8rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center}
+.cb h3{font-size:clamp(2.8rem,6vw,4.2rem);color:var(--cream)}
+.tag{color:var(--salmon);font-size:1.3rem}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem}
+.btn{display:inline-block;text-decoration:none;padding:.4rem 2rem;color:var(--ink);font-weight:700;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);background:linear-gradient(#b9a98a,#b9a98a) 0 6px/100% 2px no-repeat,linear-gradient(#b9a98a,#b9a98a) 0 calc(100% - 6px)/100% 2px no-repeat,var(--cream);transition:transform .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.alt{background:linear-gradient(#9c4521,#9c4521) 0 6px/100% 2px no-repeat,linear-gradient(#9c4521,#9c4521) 0 calc(100% - 6px)/100% 2px no-repeat,var(--salmon)}
+.btn.soon{opacity:.58;cursor:default;pointer-events:none}
+.about{--bg:var(--wine)}
+.big{font:900 clamp(3rem,9vw,6.4rem)/.98 var(--display);max-width:13ch;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;text-shadow:0 .06em 0 var(--mauve);filter:url(#chalk)}
+.note{margin-top:2rem;font-size:1.65rem;color:var(--salmon);transform:rotate(-1.5deg);max-width:30rem;line-height:1.25}
+.contact{--bg:var(--dusk);text-align:center;padding-bottom:5rem}
+.mail{display:inline-block;font:900 clamp(1.9rem,6.4vw,4.4rem)/1 var(--display);text-decoration:none;color:var(--cream);-webkit-text-stroke:.12em var(--ink);paint-order:stroke fill;text-shadow:0 .06em 0 var(--mauve);word-break:break-all;transition:transform .2s}
+.mail:hover{transform:rotate(-1.5deg) scale(1.02)}
+.soc{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+footer{padding:1.8rem clamp(1.2rem,6vw,5rem);display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;color:#8a99a0;font-size:1.1rem}
+
+@media(max-width:760px){
+ nav ul{gap:1rem;font-size:1.15rem}nav .mark{font-size:1.4rem}
+ .card{grid-template-columns:1fr;transform:none}
+ .card::before{box-shadow:6px 6px 0 var(--ink)}
+ .art{min-height:12rem;margin-bottom:0}.cb{padding-left:clamp(1.4rem,3vw,2.4rem)}
+ .band{margin-inline:-1rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a href="#" class="brand" aria-label="Vanished Studios Home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">VANISHED<span class="brand-sub">STUDIOS</span></span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#ethos">Studio</a>
-      <a href="#connect">Connect</a>
-    </nav>
-  </header>
+<nav>
+ <a class="mark" href="#top">Vanished Studios</a>
+ <ul><li><a href="#games">Games</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
 
-  <main>
-    <section class="hero">
-      <div class="status-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>IN DEVELOPMENT &mdash; PROJECT 01</span>
-      </div>
+<header class="hero" id="top">
+ <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <filter id="wob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+   <filter id="rough2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+   <filter id="chalk" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+   <radialGradient id="mg"><stop offset="0" stop-color="#8aa0a8" stop-opacity=".3"/><stop offset="1" stop-color="#8aa0a8" stop-opacity="0"/></radialGradient>
+   <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d36" stop-opacity="0"/><stop offset="1" stop-color="#4a3d36" stop-opacity=".65"/></linearGradient>
+   <g id="edgeG"><path d="M0 40V20C110 6 230 32 370 16S640 4 790 24 1050 8 1190 22 1350 10 1440 18V40Z" fill="currentColor"/><path d="M0 20C110 6 230 32 370 16S640 4 790 24 1050 8 1190 22 1350 10 1440 18" fill="none" stroke="#101315" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+   <g id="paw" fill="currentColor"><ellipse cx="12" cy="16" rx="6" ry="5"/><ellipse cx="5" cy="10" rx="2.4" ry="3.2" transform="rotate(-20 5 10)"/><ellipse cx="9.5" cy="5.5" rx="2.4" ry="3.4"/><ellipse cx="14.5" cy="5.5" rx="2.4" ry="3.4"/><ellipse cx="19" cy="10" rx="2.4" ry="3.2" transform="rotate(20 19 10)"/></g>
+   <g id="ey"><path d="M-16 0Q0-13 16 0Q0 11-16 0Z" fill="#f0813b"/><path d="M0-7V7" stroke="#101315" stroke-width="3" stroke-linecap="round"/></g>
+   <path id="cbody" d="M-46 0C-54-30-48-70-34-96C-24-114-12-122 0-122 12-122 24-114 34-96 48-70 54-30 46 0Z"/>
+   <path id="chead" d="M-30-114C-36-134-34-156-26-174L-10-160C-4-162 4-162 10-160 20-158 28-148 31-136 34-126 32-119 28-115 14-106-16-106-30-114Z"/>
+   <path id="cear" d="M8-158L26-176C34-158 36-140 30-118L14-128Z"/>
+   <path id="ctail" d="M40-6C84-10 100-44 84-78 80-88 68-84 72-74 82-52 72-26 38-20Z"/>
+   <path id="cl" d="M0 46C-6 26 14 14 34 20 42-2 78-4 88 18 112 8 136 28 126 46Z"/>
+   <path id="cl2" d="M0 30C-4 16 10 8 24 12 30-2 54-2 60 12 76 6 90 18 84 30Z"/>
+  </defs>
 
-      <h1 class="hero-title">
-        Worlds that linger<br />
-        <span class="ghost-text">after the screen goes dark.</span>
-      </h1>
+  <g id="stars" fill="#e6dcc4"></g>
+  <circle cx="720" cy="360" r="330" fill="url(#mg)"/>
+  <g filter="url(#wob)" stroke="#101315" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+   <circle cx="720" cy="360" r="150" fill="#7f95a1"/>
+   <g fill="#697f8c" stroke="none"><circle cx="672" cy="316" r="24"/><circle cx="772" cy="400" r="16"/><circle cx="690" cy="416" r="11"/><circle cx="786" cy="322" r="9"/></g>
+   <g id="sky"></g>
+  </g>
+  <g fill="#2a343b" stroke="#101315" stroke-width="6" stroke-linejoin="round">
+   <g transform="translate(0 292)"><use href="#cl" class="cld" style="--d:-12s;--s:110s"/></g>
+   <g transform="translate(0 395)"><use href="#cl2" class="cld" style="--d:-60s;--s:150s"/></g>
+   <g transform="translate(0 235)"><use href="#cl2" class="cld" style="--d:-95s;--s:180s"/></g>
+  </g>
+  <rect y="440" width="1440" height="270" fill="url(#fg)"/>
+  <g filter="url(#wob)" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M-20 704C300 698 600 708 900 702 1100 698 1300 706 1460 702V820H-20Z" fill="#14181c"/>
+   <path d="M-20 704C300 698 600 708 900 702 1100 698 1300 706 1460 702" fill="none" stroke="#e6dcc4" stroke-width="4" opacity=".55"/>
+   <g id="paws" style="color:#d9683a" opacity=".2"></g>
+  </g>
+  <g filter="url(#wob)" stroke-linejoin="round" stroke-linecap="round">
+   <g transform="translate(720 708) scale(1.6)">
+    <g class="tail"><use href="#ctail" fill="#e6dcc4" stroke="#e6dcc4" stroke-width="12"/><use href="#ctail" fill="#101315" stroke="none"/></g>
+    <g class="cbody"><use href="#cbody" fill="#e6dcc4" stroke="#e6dcc4" stroke-width="12"/><use href="#cbody" fill="#101315" stroke="none"/><path d="M-24-72L-12-88M-14-60L2-82M-2-50L16-76M10-44L26-66" fill="none" stroke="#d9683a" stroke-width="4" opacity=".85"/></g>
+    <g class="head"><use href="#chead" fill="#e6dcc4" stroke="#e6dcc4" stroke-width="12"/><g class="ear"><use href="#cear" fill="#e6dcc4" stroke="#e6dcc4" stroke-width="12"/></g><use href="#chead" fill="#101315" stroke="none"/><g class="ear"><use href="#cear" fill="#101315" stroke="none"/></g></g>
+   </g>
+  </g>
+  <g class="bl"><use href="#ey" x="1285" y="742"/><use href="#ey" x="1328" y="746"/></g>
+  <g class="bl" style="animation-delay:-3s"><use href="#ey" x="585" y="768"/><use href="#ey" x="624" y="764"/></g>
+  <g id="shards"></g>
+ </svg>
 
-      <p class="hero-copy">
-        <strong>Vanished Studios</strong> is an independent game studio building atmospheric,
-        tightly crafted games—from early prototypes to full releases.
-      </p>
+ <svg class="claw a" viewBox="0 0 80 120" aria-hidden="true"><path d="M70 0H80L22 110ZM46 0H54L6 92ZM24 0H30L0 62Z" fill="#cdbf9e"/></svg>
+ <svg class="claw b" viewBox="0 0 80 120" aria-hidden="true"><path d="M70 0H80L22 110ZM46 0H54L6 92ZM24 0H30L0 62Z" fill="#cdbf9e"/></svg>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">See What We're Building</a>
-        <a class="btn btn-ghost" href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer">
-          GitHub Organization
-          <span aria-hidden="true">&nearr;</span>
-        </a>
-      </div>
-    </section>
+ <h1 class="title out" id="t" aria-label="Vanished">Vanished</h1>
+ <p class="sub out">
+  <svg class="wh" viewBox="0 0 90 64" aria-hidden="true"><path d="M88 26L2 8L88 31ZM88 34L0 34L88 38ZM88 41L4 62L88 46Z" fill="#d9683a"/></svg>
+  Studios
+  <svg class="wh r" viewBox="0 0 90 64" aria-hidden="true"><path d="M88 26L2 8L88 31ZM88 34L0 34L88 38ZM88 41L4 62L88 46Z" fill="#d9683a"/></svg>
+ </p>
+</header>
 
-    <section id="projects" class="section">
-      <div class="section-head">
-        <span class="eyebrow">01 / PROJECTS</span>
-        <h2>Currently on the Workbench</h2>
-      </div>
+<div class="band" aria-hidden="true"><div id="mq"></div></div>
 
-      <div class="projects-grid">
-        <article class="project-card featured">
-          <div class="project-meta">
-            <span class="tag tag-active">In Development</span>
-            <span class="mono-id">VS-001</span>
-          </div>
-          <h3>Project 01 &mdash; Unannounced</h3>
-          <p>
-            Our debut indie project is currently in active prototyping. Follow our builds,
-            devlogs, and early playable tests as it takes shape.
-          </p>
-          <div class="project-footer">
-            <span class="platform-list">PC &bull; Indie</span>
-            <a href="https://vanishedstudios.itch.io" target="_blank" rel="noopener noreferrer" class="text-link">
-              Follow on itch.io &rarr;
-            </a>
-          </div>
-        </article>
+<section class="games" id="games">
+ <div class="wrap">
+  <h2>Games</h2>
+  <!-- Swap the SVG inside .art for an <img> once your key art is ready. Duplicate <article> for more games. -->
+  <article class="card">
+   <div class="art">
+    <svg viewBox="0 0 360 240" aria-hidden="true">
+     <circle cx="180" cy="108" r="56" fill="#7f95a1" opacity=".18"/>
+     <g class="bl" transform="translate(180 108)">
+      <use href="#ey" x="-28" y="0"/>
+      <use href="#ey" x="28" y="0"/>
+     </g>
+     <path d="M132 142L152 162M146 138L168 160M162 136L182 156" stroke="#d9683a" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <span class="art-cap">key art still cooking</span>
+   </div>
+   <div class="cb">
+    <p class="tag">PC · In Development</p>
+    <h3>Ninth Life</h3>
+    <p>Our first game, still deep in the works. Keeping the details quiet until there's something worth putting in your hands.</p>
+    <div class="btns">
+     <span class="btn soon" aria-disabled="true">Store page soon</span>
+     <span class="btn alt soon" aria-disabled="true">Trailer soon</span>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
 
-        <article class="project-card">
-          <div class="project-meta">
-            <span class="tag">Prototypes &amp; Jams</span>
-            <span class="mono-id">LABS</span>
-          </div>
-          <h3>Experiments &amp; Game Jams</h3>
-          <p>
-            Small playable mechanics, shaders, and weekend game jam entries published openly
-            as we explore new ideas.
-          </p>
-          <div class="project-footer">
-            <span class="platform-list">Open Source / Web</span>
-            <a href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer" class="text-link">
-              Browse Repos &rarr;
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
+<section class="about" id="about">
+ <svg class="edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><use href="#edgeG"/></svg>
+ <div class="wrap">
+  <p class="big out">Vanished Studios is a game studio.</p>
+  <p class="note">Small indie team making the kind of games we'd actually want to play ourselves. No hype cycles, no filler—just weird ideas, late nights, and shipping stuff when it's ready.</p>
+ </div>
+</section>
 
-    <section id="ethos" class="section">
-      <div class="section-head">
-        <span class="eyebrow">02 / STUDIO</span>
-        <h2>Small Team. Sharp Focus.</h2>
-      </div>
+<section class="contact" id="contact">
+ <svg class="edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><use href="#edgeG"/></svg>
+ <div class="wrap">
+  <h2>Say hello</h2>
+  <a class="mail" href="mailto:vanishedstudios@tuta.io">vanishedstudios@tuta.io</a>
+  <div class="soc">
+   <a class="btn" href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer">GitHub</a>
+   <!-- Swap this <span> for <a class="btn alt" href="YOUR_INVITE" target="_blank" rel="noopener noreferrer">Discord</a> once your server is up -->
+   <span class="btn alt soon" aria-disabled="true">Discord soon</span>
+  </div>
+ </div>
+</section>
 
-      <div class="pillars-grid">
-        <div class="pillar">
-          <span class="pillar-num">I</span>
-          <h3>Atmosphere First</h3>
-          <p>Mood, sound, and pacing matter as much as mechanics. Every frame should feel intentional.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-num">II</span>
-          <h3>Playable Over Promises</h3>
-          <p>We prototype early, test relentlessly, and ship real playable builds instead of vaporware.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-num">III</span>
-          <h3>Built in the Open</h3>
-          <p>From devlogs on itch.io to public tooling on GitHub, we share the craft as we build.</p>
-        </div>
-      </div>
-    </section>
+<footer><span>© 2026 Vanished Studios</span><span>vanished.studio</span></footer>
 
-    <section id="connect" class="section connect-section">
-      <div class="connect-box">
-        <div>
-          <span class="eyebrow">03 / CONNECT</span>
-          <h2>Follow Vanished Studios</h2>
-          <p class="connect-copy">
-            Catch playable demos, devlogs, and updates across our official channels.
-          </p>
-        </div>
-
-        <div class="social-links">
-          <a class="social-pill" href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer">
-            <span class="social-label">GitHub</span>
-            <span class="social-handle">@VanishedStudios</span>
-          </a>
-          <a class="social-pill" href="https://vanishedstudios.itch.io" target="_blank" rel="noopener noreferrer">
-            <span class="social-label">itch.io</span>
-            <span class="social-handle">vanishedstudios.itch.io</span>
-          </a>
-          <a class="social-pill" href="https://youtube.com/@VanishedStudiosGames" target="_blank" rel="noopener noreferrer">
-            <span class="social-label">YouTube</span>
-            <span class="social-handle">@VanishedStudiosGames</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>&copy; <span id="year">2026</span> Vanished Studios</span>
-    <span class="footer-domain">vanished.studio</span>
-  </footer>
-
-  <script src="script.js"></script>
+<script>
+(function(){
+ var ns="http://www.w3.org/2000/svg",rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function el(p,tag,a){var e=document.createElementNS(ns,tag);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+ function r(a,b){return a+Math.random()*(b-a)}
+ var $=function(i){return document.getElementById(i)};
+ for(var i=0;i<40;i++){var c=el($("stars"),"circle",{cx:r(0,1440),cy:r(0,400),r:r(1,2.2),opacity:r(.3,.8),class:"tw"});c.style.setProperty("--d",r(0,4)+"s")}
+ // rooftops
+ var x=-20;
+ while(x<1460){var w=r(70,140),mid=Math.abs(x+w/2-720)<260,h=mid?r(60,150):r(80,240),y=704-h,B=$("sky");
+  el(B,"rect",{x:x,y:y,width:w,height:h+10,fill:"#222a31"});
+  if(Math.random()<.5)el(B,"path",{d:"M"+(x-6)+" "+y+"L"+(x+w/2)+" "+(y-r(26,48))+"L"+(x+w+6)+" "+y+"Z",fill:"#222a31"});
+  for(var wy=y+20;wy<680;wy+=34)for(var wx=x+14;wx<x+w-18;wx+=30)if(Math.random()<.16)el(B,"rect",{x:wx,y:wy,width:12,height:16,fill:"#d9683a","stroke-width":3});
+  x+=w+r(-6,14)}
+ // paw prints walking toward the cat
+ for(var n=0;n<8;n++)el($("paws"),"use",{href:"#paw",transform:"translate("+(150+n*55)+" "+(752-n*2+(n%2?-14:12))+") rotate(80) scale(1.3)"});
+ // squares coming off the tail tip
+ var cols=["#e6dcc4","#d9683a","#7f95a1"];
+ for(var j=0;j<12;j++){var z=r(5,12),q=el($("shards"),"rect",{x:r(825,865),y:r(560,620),width:z,height:z,fill:cols[j%3],class:"sh"});
+  q.style.setProperty("--d",(-r(0,7))+"s");q.style.setProperty("--x",r(-20,60)+"px")}
+ // lettering with a bounce, and letters that vanish
+ var t=$("t"),txt=t.textContent;t.textContent="";
+ var ls=txt.split("").map(function(ch){var s=document.createElement("span");s.className="l";s.setAttribute("aria-hidden","true");s.textContent=ch;
+  s.style.setProperty("--r",r(-4.5,4.5).toFixed(1)+"deg");s.style.setProperty("--y",r(-.05,.05).toFixed(3)+"em");t.appendChild(s);return s});
+ function gone(s){if(s.classList.contains("gone"))return;s.classList.add("gone");setTimeout(function(){s.classList.remove("gone")},r(1800,3400))}
+ ls.forEach(function(s){s.addEventListener("pointerenter",function(){gone(s)});s.addEventListener("pointerdown",function(){gone(s)})});
+ if(!rm)setInterval(function(){gone(ls[Math.floor(Math.random()*ls.length)])},4200);
+ // moving bar
+ var item='Vanished Studios<svg class="paw" viewBox="0 0 24 24"><use href="#paw"/></svg>';
+ $("mq").innerHTML=new Array(17).join(item);
+})();
+</script>
 </body>
 </html>
