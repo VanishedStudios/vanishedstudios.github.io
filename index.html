@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanished Studios — Independent Game Studio</title>
+  <meta name="description" content="Vanished Studios is an independent game studio crafting atmospheric worlds and memorable interactive experiences." />
+  <meta property="og:title" content="Vanished Studios" />
+  <meta property="og:description" content="Independent game studio crafting atmospheric worlds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vanished.studio" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#" class="brand" aria-label="Vanished Studios Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">VANISHED<span class="brand-sub">STUDIOS</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#ethos">Studio</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>IN DEVELOPMENT &mdash; PROJECT 01</span>
+      </div>
+
+      <h1 class="hero-title">
+        Worlds that linger<br />
+        <span class="ghost-text">after the screen goes dark.</span>
+      </h1>
+
+      <p class="hero-copy">
+        <strong>Vanished Studios</strong> is an independent game studio building atmospheric,
+        tightly crafted games—from early prototypes to full releases.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See What We're Building</a>
+        <a class="btn btn-ghost" href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer">
+          GitHub Organization
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="eyebrow">01 / PROJECTS</span>
+        <h2>Currently on the Workbench</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card featured">
+          <div class="project-meta">
+            <span class="tag tag-active">In Development</span>
+            <span class="mono-id">VS-001</span>
+          </div>
+          <h3>Project 01 &mdash; Unannounced</h3>
+          <p>
+            Our debut indie project is currently in active prototyping. Follow our builds,
+            devlogs, and early playable tests as it takes shape.
+          </p>
+          <div class="project-footer">
+            <span class="platform-list">PC &bull; Indie</span>
+            <a href="https://vanishedstudios.itch.io" target="_blank" rel="noopener noreferrer" class="text-link">
+              Follow on itch.io &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">Prototypes &amp; Jams</span>
+            <span class="mono-id">LABS</span>
+          </div>
+          <h3>Experiments &amp; Game Jams</h3>
+          <p>
+            Small playable mechanics, shaders, and weekend game jam entries published openly
+            as we explore new ideas.
+          </p>
+          <div class="project-footer">
+            <span class="platform-list">Open Source / Web</span>
+            <a href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer" class="text-link">
+              Browse Repos &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ethos" class="section">
+      <div class="section-head">
+        <span class="eyebrow">02 / STUDIO</span>
+        <h2>Small Team. Sharp Focus.</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <span class="pillar-num">I</span>
+          <h3>Atmosphere First</h3>
+          <p>Mood, sound, and pacing matter as much as mechanics. Every frame should feel intentional.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">II</span>
+          <h3>Playable Over Promises</h3>
+          <p>We prototype early, test relentlessly, and ship real playable builds instead of vaporware.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">III</span>
+          <h3>Built in the Open</h3>
+          <p>From devlogs on itch.io to public tooling on GitHub, we share the craft as we build.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect-section">
+      <div class="connect-box">
+        <div>
+          <span class="eyebrow">03 / CONNECT</span>
+          <h2>Follow Vanished Studios</h2>
+          <p class="connect-copy">
+            Catch playable demos, devlogs, and updates across our official channels.
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a class="social-pill" href="https://github.com/VanishedStudios" target="_blank" rel="noopener noreferrer">
+            <span class="social-label">GitHub</span>
+            <span class="social-handle">@VanishedStudios</span>
+          </a>
+          <a class="social-pill" href="https://vanishedstudios.itch.io" target="_blank" rel="noopener noreferrer">
+            <span class="social-label">itch.io</span>
+            <span class="social-handle">vanishedstudios.itch.io</span>
+          </a>
+          <a class="social-pill" href="https://youtube.com/@VanishedStudiosGames" target="_blank" rel="noopener noreferrer">
+            <span class="social-label">YouTube</span>
+            <span class="social-handle">@VanishedStudiosGames</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year">2026</span> Vanished Studios</span>
+    <span class="footer-domain">vanished.studio</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
